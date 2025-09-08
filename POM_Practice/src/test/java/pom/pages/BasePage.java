@@ -1,5 +1,6 @@
 package pom.pages;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
@@ -30,4 +31,5 @@ public class BasePage {
     protected String textOf(WebElement w) {
         return wait.until(ExpectedConditions.visibilityOf(w)).getText();
     }
+
 }

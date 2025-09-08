@@ -22,6 +22,14 @@ public class InventoryPage extends BasePage {
         click(addBtn);
     }
 
+    public void addThreeProducts() {
+        List<WebElement> items = driver.findElements(By.cssSelector(".inventory_item"));
+        for (int i = 0; i < Math.min(3, items.size()); i++) {
+            WebElement addBtn = items.get(i).findElement(By.cssSelector("button.btn_inventory"));
+            click(addBtn);
+        }
+    }
+
     public CartPage openCart() {
         click(cartLink);
         return new CartPage(driver);
