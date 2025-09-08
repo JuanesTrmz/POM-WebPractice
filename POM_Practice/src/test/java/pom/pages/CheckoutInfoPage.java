@@ -22,15 +22,18 @@ public class CheckoutInfoPage extends BasePage {
     }
 
     public void enterFirstname(String firstName) {
-        firstNameInput.sendKeys(firstName);
+        // firstNameInput.sendKeys(firstName);
+        type(firstNameInput, firstName);
     }
 
     public void enterLastname(String lastname) {
-        lastNameInput.sendKeys(lastname);
+        // lastNameInput.sendKeys(lastname);
+        type(lastNameInput, lastname);
     }
 
     public void enterPostalCode(String postalCode) {
-        postalCodeInput.sendKeys(postalCode);
+        // postalCodeInput.sendKeys(postalCode);
+        type(postalCodeInput, postalCode);
     }
 
     public CheckoutOverviewPage goToOverview() {

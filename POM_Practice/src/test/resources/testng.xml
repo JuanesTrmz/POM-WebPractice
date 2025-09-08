@@ -1,0 +1,13 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="SauceDemo Suite">
+    <test name="Purchase Test">
+        <parameter name="username" value="standard_user" />
+        <parameter name="password" value="secret_sauce" />
+        <parameter name="firstName" value="Juanes" />
+        <parameter name="lastName" value="Trillos" />
+        <parameter name="zipCode" value="050031" />
+        <classes>
+            <class name="pom.tests.PurchaseTest"/>
+        </classes>
+    </test>
+</suite>
