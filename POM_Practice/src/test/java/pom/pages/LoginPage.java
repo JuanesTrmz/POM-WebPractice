@@ -33,4 +33,8 @@ public class LoginPage extends BasePage{
         click(loginBtn);
         return new InventoryPage(driver);
     }
+
+    public boolean isLoginBtnVisible() {
+        return loginBtn.isDisplayed();
+    }
 }

@@ -95,6 +95,23 @@ public class PurchaseTest {
         }
     }
 
+    @Parameters({"username", "password"})
+    @Test(priority = 3)
+    public void logOutFromPage(String username, String password) {
+        try {
+            loginPage.enterUsername(username);
+            loginPage.enterPassword(password);
+            InventoryPage inventoryPage = loginPage.clickLogin();
+            closePasswordPopupIfPresent();
+
+            inventoryPage.logout();
+            LoginPage backToLoginPage = new LoginPage(driver);
+
+            Assert.assertTrue(backToLoginPage.isLoginBtnVisible(), "Logout failed: user is not back on login page");
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+    }
 
     @AfterMethod
     public void tearDown() {

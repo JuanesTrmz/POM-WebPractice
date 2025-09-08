@@ -11,6 +11,12 @@ public class InventoryPage extends BasePage {
     @FindBy(css = ".shopping_cart_link")
     private WebElement cartLink;
 
+    @FindBy(id = "react-burger-menu-btn")
+    private WebElement menuBtn;
+
+    @FindBy(id = "logout_sidebar_link")
+    private WebElement logoutLink;
+
     public InventoryPage(WebDriver driver) {
         super(driver);
     }
@@ -33,5 +39,11 @@ public class InventoryPage extends BasePage {
     public CartPage openCart() {
         click(cartLink);
         return new CartPage(driver);
+    }
+
+    public void logout() {
+        click(menuBtn);
+        try { Thread.sleep(300); } catch (InterruptedException ignored) {}
+        click(logoutLink);
     }
 }

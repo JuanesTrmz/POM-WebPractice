@@ -11,6 +11,7 @@
                 <methods>
                     <include name="purchaseRandomProduct" />
                     <include name="removeThreeItemsFromCart" />
+                    <include name="logOutFromPage" />
                 </methods>
             </class>
         </classes>
