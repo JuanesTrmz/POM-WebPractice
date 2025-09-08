@@ -14,7 +14,7 @@ public class CartPage extends BasePage {
         super(driver);
     }
 
-    public CheckoutInfoPage clickLogin() {
+    public CheckoutInfoPage proceedCheckout() {
         click(checkoutBtn);
         return new CheckoutInfoPage(driver);
     }

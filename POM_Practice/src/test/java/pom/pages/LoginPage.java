@@ -20,7 +20,6 @@ public class LoginPage extends BasePage{
 
     public LoginPage(WebDriver driver) {
         super(driver);
-        PageFactory.initElements(this.driver, this);
     }
 
     public void enterUsername(String username) {
@@ -31,8 +30,8 @@ public class LoginPage extends BasePage{
         passwordInput.sendKeys(password);
     }
 
-    public BasePage clickLogin() {
+    public InventoryPage clickLogin() {
         click(loginBtn);
-        return new BasePage(driver);
+        return new InventoryPage(driver);
     }
 }

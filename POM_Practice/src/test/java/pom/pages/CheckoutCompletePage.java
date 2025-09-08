@@ -13,6 +13,6 @@ public class CheckoutCompletePage extends BasePage {
     }
 
     public boolean isThankYouVisible() {
-        return textOf(completeHeader).equalsIgnoreCase("Thank you for your order!");
+        return textOf(completeHeader).contains("Thank you for your order!");
     }
 }

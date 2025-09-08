@@ -6,13 +6,13 @@ import org.openqa.selenium.support.FindBy;
 
 public class CheckoutInfoPage extends BasePage {
     @FindBy(id = "first-name")
-    private WebElement firstName;
+    private WebElement firstNameInput;
 
     @FindBy(id = "last-name")
-    private WebElement lastName;
+    private WebElement lastNameInput;
 
     @FindBy(id = "postal-code")
-    private WebElement postalCode;
+    private WebElement postalCodeInput;
 
     @FindBy(id = "continue")
     private WebElement continueBtn;
@@ -21,10 +21,19 @@ public class CheckoutInfoPage extends BasePage {
         super(driver);
     }
 
-    public CheckoutOverviewPage fill(String fn, String ln, String zip) {
-        type(firstName, fn);
-        type(lastName, ln);
-        type(postalCode, zip);
+    public void enterFirstname(String firstName) {
+        firstNameInput.sendKeys(firstName);
+    }
+
+    public void enterLastname(String lastname) {
+        lastNameInput.sendKeys(lastname);
+    }
+
+    public void enterPostalCode(String postalCode) {
+        postalCodeInput.sendKeys(postalCode);
+    }
+
+    public CheckoutOverviewPage goToOverview() {
         click(continueBtn);
         return new CheckoutOverviewPage(driver);
     }
